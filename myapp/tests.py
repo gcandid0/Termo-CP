@@ -863,3 +863,44 @@ class ExtrasFeaturesTests(TestCase):
         self.assertIsNotNone(resp.context['Cv0'])
         self.assertAlmostEqual(resp.context['Cv0'], 0.7175, places=3)
         self.assertAlmostEqual(resp.context['Cp0'], 1.0045, places=3)
+
+    def test_all_substance_templates_link_to_own_substance_and_flow(self):
+        import os
+        import re
+        from django.conf import settings
+        tpl_root = os.path.join(settings.BASE_DIR, 'myapp', 'templates')
+        url_re = re.compile(r"\{%\s*url\s+['\"]([^'\"]+)['\"]([^%]*)%\}")
+        sub_map = {
+            'agua': 'agua', 'amonia': 'amonia', 'co2': 'co2', 'R410A': 'r410a',
+            'R134A': 'r134a', 'nitrogenio': 'nitrogenio', 'metano': 'metano', 'gas': 'gas',
+        }
+        common = {'homepage', 'estado', 'processo', 'processos', 'contato', 'sobre', 'ajuda', 'exercicios_poe', 'validar_comprovante'}
+        mismatches = []
+
+        for top, exp_sub in sub_map.items():
+            folder = os.path.join(tpl_root, top)
+            for fn in sorted(os.listdir(folder)):
+                if not fn.endswith('.html') or 'propriedade' in fn:
+                    continue
+                txt = open(os.path.join(folder, fn), encoding='utf-8').read()
+                m_g = re.search(r'_(\d+)\.html$', fn)
+                gas_num = m_g.group(1) if (top == 'gas' and m_g) else None
+                for m in url_re.finditer(txt):
+                    uname, args_str = m.group(1), m.group(2).strip()
+                    if uname in common:
+                        continue
+                    km = re.findall(r"(\w+)\s*=\s*['\"]([^'\"]+)['\"]", args_str)
+                    pm = re.findall(r"['\"]([^'\"]+)['\"]", args_str)
+                    resolved = reverse(uname, kwargs=dict(km)) if km else (reverse(uname, args=pm) if pm else reverse(uname))
+                    low = resolved.lower()
+                    for other in ('agua', 'amonia', 'co2', 'r410a', 'r134a', 'nitrogenio', 'metano', 'gasideal', 'gas_'):
+                        if exp_sub == 'gas' and other in ('gasideal', 'gas_'):
+                            continue
+                        if other != exp_sub and other in low:
+                            mismatches.append(f"{top}/{fn}: {uname} -> {resolved}")
+                    if gas_num and not fn.startswith('results_') and not fn.startswith('error_'):
+                        m_u = re.search(r'_(\d+)$', uname)
+                        if m_u and m_u.group(1) != gas_num:
+                            mismatches.append(f"{top}/{fn}: {uname} (expected _{gas_num})")
+
+        self.assertEqual(mismatches, [], f"Botões apontando para substância/fluxo incorreto: {mismatches}")
