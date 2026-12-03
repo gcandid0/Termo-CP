@@ -68,6 +68,12 @@ def ask_known2_view11(request):
                 if K != 1:
                     Cv0 = R / (K - 1)
                     Cp0 = K * Cv0
+            elif Cp0 is not None and K is not None and K != 0:
+                Cv0 = Cp0 / K
+                R = Cp0 - Cv0
+            elif Cv0 is not None and K is not None:
+                Cp0 = K * Cv0
+                R = Cp0 - Cv0
 
             error_messages = []
             if R is not None and R <= 0: error_messages.append("R deve ser positivo.")
@@ -206,6 +212,12 @@ def process_values_view11(request):
         elif R is not None and k is not None and (k - 1) != 0:
             Cv = R / (k - 1)
             Cp = k * Cv
+        elif Cp is not None and k is not None and k != 0:
+            Cv = Cp / k
+            R = Cp - Cv
+        elif Cv is not None and k is not None:
+            Cp = k * Cv
+            R = Cp - Cv
 
         if R is None or R <= 0 or Cv is None or Cp is None or k is None:
             return redirect('error_type11')

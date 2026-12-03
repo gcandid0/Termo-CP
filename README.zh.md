@@ -24,7 +24,7 @@
 <br/>
 
 <a href="https://github.com/gcandid0/Termo-CP/actions/workflows/tests.yml"><img src="https://github.com/gcandid0/Termo-CP/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI Status"></a>
-<a href="https://github.com/gcandid0/Termo-CP"><img src="assets/badges/tests.svg" alt="Tests: 36 passing"></a>
+<a href="https://github.com/gcandid0/Termo-CP"><img src="assets/badges/tests.svg" alt="Tests: 39 passing"></a>
 <a href="https://github.com/gcandid0/Termo-CP"><img src="assets/badges/substances.svg" alt="8 Substances"></a>
 <a href="https://github.com/gcandid0/Termo-CP"><img src="assets/badges/languages.svg" alt="5 Languages"></a>
 <a href="https://github.com/gcandid0/Termo-CP/stargazers"><img src="https://img.shields.io/github/stars/gcandid0/Termo-CP?style=flat-square&color=f0b429&label=stars" alt="GitHub stars"></a>
@@ -195,7 +195,7 @@ python manage.py runserver
 本仓库包含自动化测试套件（Django `TestCase`）以及 **Ruff** 静态代码检查，并通过 GitHub Actions 自动运行：
 
 ```bash
-# 运行自动化测试（共 36 项测试：热力学计算、视图、表单与 UTF-8 编码完整性）
+# 运行自动化测试（共 39 项测试：热力学计算、视图、表单与 UTF-8 编码完整性）
 python manage.py test myapp
 
 # 运行 Django 系统检查

@@ -72,6 +72,12 @@ def ask_known2_view8(request):
                 if K != 1:
                     Cv0 = R / (K - 1)
                     Cp0 = K * Cv0
+            elif Cp0 is not None and K is not None and K != 0:
+                Cv0 = Cp0 / K
+                R = Cp0 - Cv0
+            elif Cv0 is not None and K is not None:
+                Cp0 = K * Cv0
+                R = Cp0 - Cv0
 
             error_messages = []
             if R is not None and R <= 0: error_messages.append("R deve ser positivo.")
@@ -178,9 +184,15 @@ def process_values_view8(request):
         elif Cv0 is not None and R is not None:
             Cp0 = Cv0 + R
             K = Cp0 / Cv0 if Cv0 != 0 else None
-        elif R is not None and K is not None:
+        elif R is not None and K is not None and K != 1:
             Cv0 = R / (K - 1)
             Cp0 = K * Cv0
+        elif Cp0 is not None and K is not None and K != 0:
+            Cv0 = Cp0 / K
+            R = Cp0 - Cv0
+        elif Cv0 is not None and K is not None:
+            Cp0 = K * Cv0
+            R = Cp0 - Cv0
 
         if R is None or Cp0 is None:
             return redirect('error_type8')

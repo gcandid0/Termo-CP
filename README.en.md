@@ -24,7 +24,7 @@
 <br/>
 
 <a href="https://github.com/gcandid0/Termo-CP/actions/workflows/tests.yml"><img src="https://github.com/gcandid0/Termo-CP/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI Status"></a>
-<a href="https://github.com/gcandid0/Termo-CP"><img src="assets/badges/tests.svg" alt="Tests: 36 passing"></a>
+<a href="https://github.com/gcandid0/Termo-CP"><img src="assets/badges/tests.svg" alt="Tests: 39 passing"></a>
 <a href="https://github.com/gcandid0/Termo-CP"><img src="assets/badges/substances.svg" alt="8 Substances"></a>
 <a href="https://github.com/gcandid0/Termo-CP"><img src="assets/badges/languages.svg" alt="5 Languages"></a>
 <a href="https://github.com/gcandid0/Termo-CP/stargazers"><img src="https://img.shields.io/github/stars/gcandid0/Termo-CP?style=flat-square&color=f0b429&label=stars" alt="GitHub stars"></a>
@@ -195,7 +195,7 @@ No installation required — use the live deployment directly:
 This repository includes an automated test suite (Django `TestCase`) and static analysis with **Ruff**, running automatically via GitHub Actions:
 
 ```bash
-# Run automated tests (36 tests: thermodynamics, views, forms, and UTF-8 integrity)
+# Run automated tests (39 tests: thermodynamics, views, forms, and UTF-8 integrity)
 python manage.py test myapp
 
 # Run Django system checks

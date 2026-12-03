@@ -904,3 +904,27 @@ class ExtrasFeaturesTests(TestCase):
                             mismatches.append(f"{top}/{fn}: {uname} (expected _{gas_num})")
 
         self.assertEqual(mismatches, [], f"Botões apontando para substância/fluxo incorreto: {mismatches}")
+
+    def test_ideal_gas_cp_and_k_plus_propriedade_routes_render_ok(self):
+        # 1. Gás Ideal Isobárico com Cp0 + k deve calcular Cv0 e R corretamente
+        self.client.post('/gas/gasideal-pcte1/', {'property_choice': '12', 'value_input': '1.005'})
+        self.client.post('/gas/gasideal-pcte2/', {'property_choice': '14', 'value_input': '1.4'})
+        self.client.post('/gas/gasideal-pcte3/', {'property_choice': '0', 'value_input': '25', 'mass_input': '1.0'})
+        self.client.post('/gas/gasideal-pcte4/', {'property_choice': '1', 'value_input': '100'})
+        self.client.post('/gas/gasideal-pcte5/', {'property_choice': '0', 'value_input': '125'})
+        self.client.post('/gas/gasideal-pcte6/', {'Tviz_value_input': '25'})
+        r_pcte = self.client.get('/gas/gasideal-pcte7/')
+        self.assertEqual(r_pcte.status_code, 200)
+        self.assertAlmostEqual(r_pcte.context['Cv0'], 1.005 / 1.4, places=3)
+        self.assertAlmostEqual(r_pcte.context['R'], 1.005 - (1.005 / 1.4), places=3)
+
+        # 2. Rotas legadas de propriedades não devem mais dar NoReverseMatch (500)
+        for url in (
+            '/co2/co2-propriedade-1/',
+            '/R410A/R410A-propriedade-1/',
+            '/R134A/R134A-propriedade-1/',
+            '/nitrogenio/nitrogenio-propriedade-1/',
+            '/metano/metano-propriedade-1/',
+        ):
+            r = self.client.get(url)
+            self.assertEqual(r.status_code, 200, f"Falha ao renderizar {url}")
